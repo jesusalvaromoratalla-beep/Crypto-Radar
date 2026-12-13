@@ -9,7 +9,7 @@ BINANCE = "https://data-api.binance.vision"
 TOKEN = os.environ["TELEGRAM_BOT_TOKEN"]
 CHAT_ID = os.environ["TELEGRAM_CHAT_ID"]
 
-MIN_SCORE = 68
+MIN_SCORE = 85
 STATE_FILE = "seen_signals.json"
 
 session = requests.Session()

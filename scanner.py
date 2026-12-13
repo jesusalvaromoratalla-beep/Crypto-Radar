@@ -158,13 +158,14 @@ def main():
     if item["symbol"] in symbols_allowed
 ]
 
-symbols = [item["symbol"] for item in candidates]
+    symbols = [item["symbol"] for item in candidates]
 
-print("Monedas que se van a analizar:", len(symbols))
+    print("Monedas que se van a analizar:", len(symbols))
+
     for symbol in symbols:
-    try:
-        time.sleep(0.1)
-        result = analyze(symbol)
+        try:
+            time.sleep(0.1)
+            result = analyze(symbol)
 
             if not result or result["score"] < MIN_SCORE:
                 continue

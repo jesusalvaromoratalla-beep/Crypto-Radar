@@ -125,6 +125,35 @@ def analyze(symbol):
         score += 25
         reasons.append("Ruptura de resistencia reciente")
 
+    
+    # Detector orientativo de posible acumulación
+    recent_prices = prices[-12:]
+    range_pct = (
+        (max(recent_prices) - min(recent_prices)) / price * 100
+        if price else 999
+    )
+
+    recent_volume = sum(volumes[-3:]) / 3
+    baseline_volume = sum(volumes[-20:-3]) / 17
+
+    green_candles = sum(
+        1 for c in candles[-5:]
+        if float(c[4]) > float(c[1])
+    )
+
+    price_change = (
+        (prices[-1] / prices[-6] - 1) * 100
+        if prices[-6] else 0
+    )
+
+    accumulation = (
+        range_pct <= 4
+        and baseline_volume > 0
+        and recent_volume >= baseline_volume * 1.2
+        and green_candles >= 3
+        and -1.5 <= price_change <= 3.5
+    )
+
     return {
         "symbol": symbol,
         "price": price,

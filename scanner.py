@@ -9,7 +9,6 @@ BINANCE = "https://data-api.binance.vision"
 TOKEN = os.environ["TELEGRAM_BOT_TOKEN"]
 CHAT_ID = os.environ["TELEGRAM_CHAT_ID"]
 
-TOP_N = 40
 MIN_SCORE = 68
 STATE_FILE = "seen_signals.json"
 
@@ -155,21 +154,17 @@ def main():
     tickers = get_data(f"{BINANCE}/api/v3/ticker/24hr")
 
     candidates = [
-        item for item in tickers
-        if item["symbol"] in symbols_allowed
-        and float(item["quoteVolume"]) >= 1000000
-    ]
+    item for item in tickers
+    if item["symbol"] in symbols_allowed
+]
 
-    candidates.sort(
-        key=lambda x: float(x["quoteVolume"]),
-        reverse=True
-    )
+symbols = [item["symbol"] for item in candidates]
 
-    symbols = [item["symbol"] for item in candidates[:TOP_N]]
-
+print("Monedas que se van a analizar:", len(symbols))
     for symbol in symbols:
-        try:
-            result = analyze(symbol)
+    try:
+        time.sleep(0.1)
+        result = analyze(symbol)
 
             if not result or result["score"] < MIN_SCORE:
                 continue

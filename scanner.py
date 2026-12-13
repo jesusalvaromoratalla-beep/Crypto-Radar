@@ -5,7 +5,7 @@ import time
 import requests
 from datetime import datetime, timezone
 
-BINANCE = "https://api.binance.com"
+BINANCE = "https://data-api.binance.vision"
 TOKEN = os.environ["TELEGRAM_BOT_TOKEN"]
 CHAT_ID = os.environ["TELEGRAM_CHAT_ID"]
 
